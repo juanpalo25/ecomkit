@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Carrito</title>
+  </head>
+  <body>
+    <h1>Carrito</h1>
+
+    {% if items %}
+      <ul>
+        {% for item in items %}
+          <li>
+            <strong>{{ item.product.name }}</strong>
+
+            <form method="post" action="{% url 'cart_update' product_id=item.product.id %}" style="display:inline;">
+            {% csrf_token %}
+            <input 
+            type="number" 
+            name="qty" 
+            value="{{ item.qty }}" 
+            min="0" 
+            max="{{ item.product.stock }}" 
+            style="width:60px;">
+            <button type="submit">Actualizar</button>
+          </form>
+
+          — Subtotal: ${{ item.subtotal }}
+
+          <a href="{% url 'cart_remove' product_id=item.product.id %}">
+          Eliminar
+          </a>
+      </li>
+        {% endfor %}
+      </ul>
+
+      <h3>Total: ${{ total }}</h3>
+      <p>
+      <a href="{% url 'cart_clear' %}">Vaciar carrito</a>
+      </p>
+      <a href="/">Seguir comprando</a>
+    {% else %}
+      <p>Tu carrito está vacío.</p>
+      <a href="/">Volver a la tienda</a>
+    {% endif %}
+  </body>
+</html>

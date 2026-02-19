@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>{{ product.name }}</title>
+  </head>
+  <body>
+    <a href="/">← Volver</a>
+
+    <h1>{{ product.name }}</h1>
+    <p><strong>Precio:</strong> ${{ product.price }}</p>
+    <p><strong>Stock:</strong> {{ product.stock }}</p>
+    <form method="post" action="{% url 'cart_add' product_id=product.id %}">
+    {% csrf_token %}
+    <button type="submit">Agregar al carrito</button>
+    </form>
+    <p><a href="{% url 'cart_detail' %}">Ver carrito</a></p>
+
+    {% if product.description %}
+      <h3>Descripción</h3>
+      <p>{{ product.description }}</p>
+    {% endif %}
+  </body>
+</html>
